@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeePak — School Fee Tracker &amp; Challan Planner (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">F</span> FeePak</div>
+  <p class="tagline">Every rupee of school fees. Seen before it's due. — School fee tracker &amp; challan planner for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every fee, challan, school, receipt number and checklist item shown here is invented for this UX concept demo. These are NOT real schools, real fees or real receipts — confirm with your school before paying. No phone numbers appear anywhere.</p>
+</header>
+
+<nav class="tabs" aria-label="FeePak sections">
+  <button id="tab-board" class="tab-btn active" data-tab="board">Challan Board</button>
+  <button id="tab-compare" class="tab-btn" data-tab="compare">School Compare</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Family Planner</button>
+  <button id="tab-reminders" class="tab-btn" data-tab="reminders">Reminders + Spotter</button>
+</nav>
+
+<main>
+  <!-- Challan board -->
+  <section class="card" id="section-board">
+    <p class="eyebrow">CHALLAN BOARD — DECEMBER 2026 · DUE 10 DEC 2026</p>
+    <h2>Every rupee of school fees. Seen before it's due.</h2>
+    <p class="hint">Ahmed Raza, 38, Lahore, pays Rs 28,500 a month for two children — Ayesha in Class 6 at Rs 16,000 and Bilal in Class 3 at Rs 12,500. The December challans are due on 10 Dec 2026, and a flat Rs 1,000 late fee hits after the 10th. Bilal's November challan was paid late: Rs 12,500 plus the Rs 1,000 late fee, Rs 13,500 in total.</p>
+    <div id="board-total"></div>
+    <div id="challan-list"></div>
+    <p id="board-summary"></p>
+    <h3>Your receipts</h3>
+    <p class="hint">Pay a challan below and a receipt number is minted on the spot — FEE-2026-XXXX — and saved on this device, newest first, up to five.</p>
+    <div id="receipt-list"></div>
+  </section>
+
+  <!-- School compare -->
+  <section class="card" id="section-compare" style="display:none">
+    <p class="eyebrow">SCHOOL COMPARE — CLASS 6 MONTHLY FEE, 6 SAMPLE SCHOOLS</p>
+    <h2>Same Class 6. Rs 9,000 apart.</h2>
+    <p class="hint">Class 6 costs Rs 18,500 a month at Beaconhouse and Rs 17,200 at Lahore Grammar School. Ayesha's school, The City School, charges Rs 16,000. Roots International charges Rs 15,500. Allied School charges Rs 9,500 — the cheapest verified private school, Rs 6,500 a month less than Ayesha's school, Rs 78,000 a year. A government school is Rs 0, free — but it is public, not private, and the compare never mixes the two.</p>
+    <div class="verify-row">
+      <label>Search schools
+        <input id="school-search" type="text" value="" placeholder="Try: Lahore, Islamabad, Allied">
+      </label>
+      <label>City
+        <select id="school-city">
+          <option value="all">All cities</option>
+          <option value="Lahore">Lahore</option>
+          <option value="Islamabad">Islamabad</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="school-sort">
+          <option value="cheapest">Cheapest fee first</option>
+          <option value="expensive">Most expensive first</option>
+          <option value="city">By city</option>
+        </select>
+      </label>
+    </div>
+    <div id="school-list"></div>
+    <p id="school-summary"></p>
+    <div id="cheapest-school-box"></div>
+  </section>
+
+  <!-- Family planner -->
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">FAMILY PLANNER — MULTI-CHILD TOTAL, DISCOUNT &amp; HIKE</p>
+    <h2>Two children. One honest total.</h2>
+    <p class="hint">The planner adds it up: Ayesha Rs 16,000 plus Bilal Rs 12,500 is Rs 28,500 a month, Rs 342,000 a year. The 10% sibling discount on the younger child saves Rs 1,250 a month, Rs 15,000 a year — so the family pays Rs 27,250. Then the January 2027 hike: +12% is +Rs 3,420 a month, +Rs 41,040 a year, taking the total to Rs 31,920 — Rs 30,520 after the discount. Add a child or change the numbers and see your own total.</p>
+    <div id="planner-children"></div>
+    <h3>Add a child</h3>
+    <div class="verify-row">
+      <label>Child's name
+        <input id="add-name" type="text" value="" placeholder="e.g. Hassan">
+      </label>
+      <label>Class
+        <input id="add-class" type="text" value="" placeholder="e.g. Class 1">
+      </label>
+      <label>Monthly fee (Rs)
+        <input id="add-fee" type="number" value="" min="0" step="500" placeholder="e.g. 10000">
+      </label>
+      <button id="add-child-btn">Add child</button>
+    </div>
+    <div class="verify-row">
+      <label class="check-label">
+        <input id="planner-discount-check" type="checkbox" checked>
+        Apply the sibling discount (10% on the younger child)
+      </label>
+    </div>
+    <div class="verify-row">
+      <label>Annual hike from January 2027 (%)
+        <input id="planner-hike-input" type="number" value="12" min="0" step="1">
+      </label>
+      <label>Sibling discount (%)
+        <input id="planner-discount-input" type="number" value="10" min="0" step="1">
+      </label>
+    </div>
+    <div id="planner-result"></div>
+    <p id="planner-summary"></p>
+  </section>
+
+  <!-- Reminders + spotter -->
+  <section class="card" id="section-reminders" style="display:none">
+    <p class="eyebrow">REMINDERS + SPOTTER — NEVER PAY THE LATE FEE AGAIN</p>
+    <h2>Never pay the late fee again.</h2>
+    <p class="hint">The late fee is a flat Rs 1,000 charged after 10 Dec 2026 — one day late costs the same as a month late. Pay Bilal's December challan of Rs 12,500 by 10 Dec and it stays Rs 12,500; pay on 11 Dec and it is Rs 13,500. Then the spotter: three red flags and one safe habit, and the document checklist — all saved on this device.</p>
+    <h3>Late-fee calculator</h3>
+    <div class="verify-row">
+      <label>Challan
+        <select id="late-challan-select">
+          <option value="FEE-2026-2077">FEE-2026-2077 — Bilal, December, Rs 12,500</option>
+          <option value="FEE-2026-4812">FEE-2026-4812 — Ayesha, December, Rs 16,000</option>
+          <option value="FEE-2026-9930">FEE-2026-9930 — Bilal, November, Rs 12,500</option>
+        </select>
+      </label>
+      <label>Payment date
+        <input id="late-date-input" type="date" value="2026-12-11">
+      </label>
+      <button id="late-btn">Work out the late fee</button>
+    </div>
+    <div id="late-result"></div>
+    <h3>Reminders — December 2026</h3>
+    <p class="hint">Tick things off as they are done — it saves on this device. 1 of 4 is done in the sample story: Ayesha's receipt is kept.</p>
+    <div id="reminder-checklist"></div>
+    <p id="reminder-progress"></p>
+    <h3>Spotter — red flag or safe habit?</h3>
+    <p class="hint">Four things a school might do or say. Call each one a red flag or a safe habit, then check your score. 4 of 4 right means you are a careful parent.</p>
+    <div id="spotter-list"></div>
+    <div class="verify-row">
+      <button id="spotter-btn">Check my score</button>
+    </div>
+    <div id="spotter-result"></div>
+    <h3>All 3 red flags</h3>
+    <div id="red-flags-list"></div>
+    <p class="hint">Safe habit: ask for the full fee structure in writing before the term starts, and keep every challan receipt.</p>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>FeePak is an unofficial UX concept by Muhammad Abbas Khan — not a school, not a fee collector and not affiliated with any school named here. All fees, challans, schools and receipt numbers are sample data.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
